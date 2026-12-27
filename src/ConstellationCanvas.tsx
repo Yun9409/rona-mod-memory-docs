@@ -186,11 +186,37 @@ export const ConstellationCanvas: React.FC<ConstellationCanvasProps> = ({
         hitList.push({ id: n.id, sx: p.sx, sy: p.sy, r: Math.max(14, r + 6) });
       }
       projectedRef.current = hitList;
-      rafId = window.requestAnimationFrame(render);
+      if (!document.hidden && canvas.offsetParent !== null) {
+        rafId = window.requestAnimationFrame(render);
+      } else {
+        rafId = 0;
+      }
     };
 
-    rafId = window.requestAnimationFrame(render);
-    return () => window.cancelAnimationFrame(rafId);
+    const ensureRunning = () => {
+      if (!rafId && !document.hidden && canvas.offsetParent !== null) {
+        rafId = window.requestAnimationFrame(render);
+      }
+    };
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else {
+        ensureRunning();
+      }
+    };
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(ensureRunning) : null;
+    ro?.observe(canvas);
+    document.addEventListener('visibilitychange', onVisibility);
+    ensureRunning();
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      ro?.disconnect();
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [memories, selectedId, autoOrbit]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {

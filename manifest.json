@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "id": "rona-mod-memory-docs",
   "name": "장기 기억 · 문서",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "tagline": "기억 별자리 시각화 · 한국어 참조 문서 검색",
   "description": "장기 기억 별자리 3D 캔버스 시각화, 기억 노드 편집·정리 및 한국어 PDF·TXT·MD 참조 문서 지식베이스 관리 모듈",
   "icon": "constellation",
@@ -14,5 +14,12 @@
   "slot": "memory_docs",
   "repo": "Yun9409/rona-mod-memory-docs",
   "minBridgeVersion": "1.5.0",
-  "permissions": ["memory", "memories", "docs", "rag", "characters", "ui"]
+  "permissions": [
+    "memory",
+    "memories",
+    "docs",
+    "rag",
+    "characters",
+    "ui"
+  ]
 }
